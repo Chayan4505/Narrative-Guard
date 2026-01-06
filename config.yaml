@@ -1,0 +1,58 @@
+# Configuration for Pathway Narrative Reasoning System
+
+# Data Paths
+data:
+  narratives_dir: "data/narratives"
+  backstories_file: "data/backstories/backstories.csv"
+  output_dir: "data/output"
+  cache_dir: "data/cache"
+
+# Chunking Parameters
+chunking:
+  target_tokens: 800          # Target size for each chunk
+  min_tokens: 700             # Minimum chunk size
+  max_tokens: 1000            # Maximum chunk size
+  overlap_tokens: 100         # Overlap between consecutive chunks
+  preserve_paragraphs: true   # Try to keep paragraph boundaries
+
+# Embedding Parameters
+embedding:
+  model: "text-embedding-3-small"
+  batch_size: 100             # Number of texts to embed at once
+  cache_embeddings: true      # Cache embeddings to disk
+  dimension: 1536             # Embedding dimension
+
+# Retrieval Parameters
+retrieval:
+  top_k: 5                    # Number of chunks to retrieve per claim
+  similarity_threshold: 0.3   # Minimum similarity score
+  max_context_tokens: 4000    # Maximum total tokens in retrieved context
+
+# LLM Parameters
+llm:
+  model: "gpt-4o-mini"        # OpenAI model for reasoning
+  temperature: 0.0            # Deterministic output (0.0 = no randomness)
+  max_tokens: 2000            # Maximum response length
+  timeout: 60                 # Request timeout in seconds
+
+# Claim Extraction
+claim_extraction:
+  max_claims_per_backstory: 20
+  min_claim_length: 10        # Minimum characters per claim
+
+# Verification
+verification:
+  require_evidence: true      # Require evidence for all verdicts
+  min_evidence_chunks: 2      # Minimum chunks to consider
+
+# Output
+output:
+  results_file: "results.csv"
+  include_rationale: true
+  save_intermediate: false    # Save intermediate results for debugging
+
+# System
+system:
+  random_seed: 42             # For reproducibility
+  verbose: true               # Print progress information
+  max_workers: 4              # Parallel processing workers

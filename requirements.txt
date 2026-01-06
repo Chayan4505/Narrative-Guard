@@ -1,0 +1,23 @@
+# Core Dependencies
+pathway>=0.8.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# LLM and Embeddings
+openai>=1.12.0
+tiktoken>=0.5.2
+
+# Vector Store and Retrieval
+faiss-cpu>=1.7.4
+numpy>=1.24.0
+
+# Data Processing
+pandas>=2.0.0
+tqdm>=4.66.0
+
+# Text Processing
+nltk>=3.8.0
+sentence-transformers>=2.3.0
+
+# Utilities
+requests>=2.31.0
